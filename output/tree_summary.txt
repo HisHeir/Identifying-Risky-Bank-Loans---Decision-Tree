@@ -1,0 +1,186 @@
+
+Call:
+C5.0.default(x = credit_train[, predictors], y = credit_train$default)
+
+
+C5.0 [Release 2.07 GPL Edition]
+-------------------------------
+
+Class specified by attribute `outcome'
+
+Read 900 cases (17 attributes) from undefined.data
+
+Decision tree:
+
+checking_balance in {> 200 DM,unknown}: no (412/54)
+checking_balance in {1 - 200 DM,< 0 DM}:
+:...credit_history in {perfect,very good}:
+    :...housing = rent: yes (16/1)
+    :   housing = other:
+    :   :...employment_duration in {1 - 4 years,4 - 7 years,
+    :   :   :                       > 7 years}: yes (10)
+    :   :   employment_duration in {< 1 year,unemployed}:
+    :   :   :...job in {management,unemployed,unskilled}: no (3)
+    :   :       job = skilled: yes (1)
+    :   housing = own:
+    :   :...purpose in {business,education}: no (9/2)
+    :       purpose in {car0,renovations}: yes (3)
+    :       purpose = car:
+    :       :...months_loan_duration <= 18: yes (5)
+    :       :   months_loan_duration > 18:
+    :       :   :...job in {management,skilled,unemployed}: no (3)
+    :       :       job = unskilled: yes (1)
+    :       purpose = furniture/appliances:
+    :       :...other_credit = store: no (4)
+    :           other_credit in {bank,none}:
+    :           :...existing_loans_count <= 1: yes (6)
+    :               existing_loans_count > 1: no (2)
+    credit_history in {critical,good,poor}:
+    :...months_loan_duration <= 15:
+        :...purpose in {business,car0}: no (10)
+        :   purpose = education:
+        :   :...savings_balance in {100 - 500 DM,500 - 1000 DM,< 100 DM,
+        :   :   :                   > 1000 DM}: yes (7/1)
+        :   :   savings_balance = unknown: no (3)
+        :   purpose = furniture/appliances:
+        :   :...savings_balance = 100 - 500 DM: yes (3)
+        :   :   savings_balance in {500 - 1000 DM,< 100 DM,> 1000 DM,
+        :   :                       unknown}: no (88/14)
+        :   purpose = renovations:
+        :   :...other_credit in {bank,none}: no (5/1)
+        :   :   other_credit = store: yes (1)
+        :   purpose = car:
+        :   :...credit_history in {critical,poor}: no (27/4)
+        :       credit_history = good:
+        :       :...existing_loans_count > 1: yes (2)
+        :           existing_loans_count <= 1:
+        :           :...savings_balance in {100 - 500 DM,500 - 1000 DM,
+        :               :                   > 1000 DM}: no (6/1)
+        :               savings_balance = unknown:
+        :               :...age <= 23: yes (2)
+        :               :   age > 23: no (5)
+        :               savings_balance = < 100 DM:
+        :               :...years_at_residence <= 3:
+        :                   :...percent_of_income <= 2: no (3/1)
+        :                   :   percent_of_income > 2: yes (7)
+        :                   years_at_residence > 3:
+        :                   :...employment_duration in {1 - 4 years,
+        :                       :                       4 - 7 years,< 1 year,
+        :                       :                       unemployed}: no (8)
+        :                       employment_duration = > 7 years: yes (3)
+        months_loan_duration > 15:
+        :...savings_balance in {> 1000 DM,unknown}:
+            :...credit_history in {critical,poor}: no (14)
+            :   credit_history = good:
+            :   :...amount > 6110:
+            :       :...checking_balance = < 0 DM: yes (3)
+            :       :   checking_balance = 1 - 200 DM:
+            :       :   :...amount <= 9629: no (2)
+            :       :       amount > 9629: yes (2)
+            :       amount <= 6110:
+            :       :...phone = yes: no (11)
+            :           phone = no:
+            :           :...savings_balance = > 1000 DM: no (2)
+            :               savings_balance = unknown:
+            :               :...months_loan_duration <= 27: yes (9/2)
+            :                   months_loan_duration > 27: no (3)
+            savings_balance in {100 - 500 DM,500 - 1000 DM,< 100 DM}:
+            :...months_loan_duration > 47: yes (23/3)
+                months_loan_duration <= 47:
+                :...employment_duration = unemployed:
+                    :...years_at_residence <= 2: yes (7)
+                    :   years_at_residence > 2: no (12/2)
+                    employment_duration = < 1 year:
+                    :...years_at_residence <= 1:
+                    :   :...housing in {other,own}: no (14/4)
+                    :   :   housing = rent: yes (2)
+                    :   years_at_residence > 1:
+                    :   :...job in {management,unemployed,
+                    :       :       unskilled}: yes (11/1)
+                    :       job = skilled:
+                    :       :...percent_of_income <= 2: no (4)
+                    :           percent_of_income > 2: yes (12/1)
+                    employment_duration = 1 - 4 years:
+                    :...purpose in {business,car0}: no (5/2)
+                    :   purpose in {education,renovations}: yes (4)
+                    :   purpose = car:
+                    :   :...phone = yes: no (6)
+                    :   :   phone = no:
+                    :   :   :...checking_balance = 1 - 200 DM: no (3/1)
+                    :   :       checking_balance = < 0 DM: yes (4)
+                    :   purpose = furniture/appliances:
+                    :   :...savings_balance in {100 - 500 DM,
+                    :       :                   500 - 1000 DM}: yes (6)
+                    :       savings_balance = < 100 DM:
+                    :       :...months_loan_duration <= 22: yes (12/1)
+                    :           months_loan_duration > 22:
+                    :           :...amount <= 2325: yes (3)
+                    :               amount > 2325: no (6)
+                    employment_duration = 4 - 7 years:
+                    :...savings_balance in {100 - 500 DM,
+                    :   :                   500 - 1000 DM}: no (8)
+                    :   savings_balance = < 100 DM:
+                    :   :...job in {management,unemployed,
+                    :       :       unskilled}: no (6)
+                    :       job = skilled:
+                    :       :...dependents > 1: no (3/1)
+                    :           dependents <= 1:
+                    :           :...months_loan_duration <= 22: no (3)
+                    :               months_loan_duration > 22: yes (8)
+                    employment_duration = > 7 years:
+                    :...other_credit = store: no (2)
+                        other_credit = bank:
+                        :...job in {management,unskilled}: no (4/1)
+                        :   job in {skilled,unemployed}: yes (6)
+                        other_credit = none:
+                        :...purpose = business: yes (2)
+                            purpose in {car0,education,
+                            :           renovations}: no (1)
+                            purpose = furniture/appliances:
+                            :...job = management: yes (2)
+                            :   job in {skilled,unemployed,unskilled}: no (9)
+                            purpose = car:
+                            :...amount <= 6999: no (7/1)
+                                amount > 6999: [S1]
+
+SubTree [S1]
+
+checking_balance = 1 - 200 DM: yes (3)
+checking_balance = < 0 DM: no (1)
+
+
+Evaluation on training data (900 cases):
+
+	    Decision Tree   
+	  ----------------  
+	  Size      Errors  
+
+	    69   99(11.0%)   <<
+
+
+	   (a)   (b)    <-classified as
+	  ----  ----
+	   625    10    (a): class no
+	    89   176    (b): class yes
+
+
+	Attribute usage:
+
+	100.00%	checking_balance
+	 54.22%	credit_history
+	 48.22%	months_loan_duration
+	 42.22%	savings_balance
+	 31.89%	purpose
+	 22.33%	employment_duration
+	  9.22%	years_at_residence
+	  8.78%	housing
+	  8.44%	job
+	  6.11%	other_credit
+	  5.78%	amount
+	  4.89%	existing_loans_count
+	  4.22%	phone
+	  2.89%	percent_of_income
+	  1.56%	dependents
+	  0.78%	age
+
+

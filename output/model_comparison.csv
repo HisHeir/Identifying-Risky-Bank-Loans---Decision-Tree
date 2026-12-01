@@ -1,0 +1,4 @@
+"model","accuracy","false_negatives","false_positives"
+"Basic tree",0.7,20,10
+"Boosted tree (10 trials)",0.7,17,13
+"Cost-sensitive tree (FN = 4x)",0.67,7,26
