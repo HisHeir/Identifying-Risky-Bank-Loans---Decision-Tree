@@ -85,6 +85,5 @@ Test set of 100 loans (65 repaid, 35 defaulted):
 
 ## Acknowledgements
 
-This analysis is adapted from Chapter 5 of *Machine Learning with R* by
-Brett Lantz (Packt Publishing). The dataset is the German credit data from the
+The dataset is the German credit data from the
 UCI Machine Learning Repository (see `data/README.md`).
